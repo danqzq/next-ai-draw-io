@@ -1,5 +1,6 @@
 import { app, BrowserWindow, dialog, shell } from "electron"
 import { buildAppMenu } from "./app-menu"
+import { checkForUpdates, initAutoUpdater } from "./auto-updater"
 import { getCurrentPresetEnv } from "./config-manager"
 import { loadEnvFile } from "./env-loader"
 import { registerIpcHandlers } from "./ipc-handlers"
@@ -57,7 +58,18 @@ if (!gotTheLock) {
             }
 
             // Create main window
-            createWindow(serverUrl)
+            const mainWindow = createWindow(serverUrl)
+
+            // Initialize auto-updater
+            if (mainWindow) {
+                initAutoUpdater(mainWindow)
+                // Check for updates (skip dev) after a short delay to let the app stabilize
+                if (!isDev) {
+                    setTimeout(() => {
+                        checkForUpdates()
+                    }, 3000)
+                }
+            }
         } catch (error) {
             console.error("Failed to start application:", error)
             dialog.showErrorBox(

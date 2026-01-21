@@ -44,6 +44,32 @@ interface SetUserLocaleResult {
     error?: string
 }
 
+/** Update progress info */
+interface UpdateProgressInfo {
+    bytesPerSecond: number
+    percent: number
+    transferred: number
+    total: number
+}
+
+/** Update status events */
+interface UpdateStatus {
+    status:
+        | "checking"
+        | "available"
+        | "not-available"
+        | "downloading"
+        | "downloaded"
+        | "error"
+    info?: {
+        version: string
+        releaseDate?: string
+        releaseNotes?: string
+    }
+    progress?: UpdateProgressInfo
+    error?: string
+}
+
 declare global {
     interface Window {
         /** Main window Electron API */
@@ -72,6 +98,16 @@ declare global {
             getUserLocale: () => Promise<"en" | "zh" | "ja" | undefined>
             /** Set user's preferred locale */
             setUserLocale: (locale: string) => Promise<SetUserLocaleResult>
+            /** Check for application updates */
+            checkForUpdates: () => Promise<void>
+            /** Download available update */
+            downloadUpdate: () => Promise<void>
+            /** Quit and install downloaded update */
+            quitAndInstall: () => Promise<void>
+            /** Subscribe to update status events */
+            onUpdateStatus: (
+                callback: (status: UpdateStatus) => void,
+            ) => () => void
         }
 
         /** Settings window Electron API */
@@ -104,4 +140,6 @@ export type {
     ProxyConfig,
     SetProxyResult,
     SetUserLocaleResult,
+    UpdateProgressInfo,
+    UpdateStatus,
 }

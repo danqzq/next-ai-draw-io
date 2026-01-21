@@ -313,5 +313,16 @@
         "allModelsShown": "すべてのモデルを表示（未検証を含む）",
         "unvalidatedModelWarning": "このモデルは検証されていません",
         "serverDefaultModel": "サーバーデフォルトモデル"
+    },
+    "update": {
+        "checking": "アップデートを確認中...",
+        "available": "アップデートがあります！バージョン {version} がダウンロード可能です。",
+        "downloading": "アップデートをダウンロード中... {percent}%",
+        "downloaded": "アップデートがダウンロードされました！バージョン {version} を適用するには再起動してください。",
+        "upToDate": "最新版です！現在のバージョン：{version}",
+        "error": "アップデートの確認に失敗しました：{error}",
+        "download": "ダウンロード",
+        "restartNow": "今すぐ再起動",
+        "later": "後で"
     }
 }

@@ -40,6 +40,7 @@ import { useQuotaManager } from "@/lib/use-quota-manager"
 import { cn, formatXML, isRealDiagram } from "@/lib/utils"
 import { ChatMessageDisplay } from "./chat-message-display"
 import { DevXmlSimulator } from "./dev-xml-simulator"
+import { UpdateToast } from "./update-toast"
 
 // localStorage keys for persistence
 const STORAGE_SESSION_ID_KEY = "next-ai-draw-io-session-id"
@@ -1170,6 +1171,7 @@ export default function ChatPanel({
                     duration: 2000,
                 }}
             />
+            <UpdateToast />
             {/* Header */}
             <header
                 className={`${isMobile ? "px-3 py-2" : "px-5 py-4"} border-b border-border/50`}

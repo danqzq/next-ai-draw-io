@@ -31,6 +31,7 @@ export interface MenuTranslations {
 
     // Help menu
     help: string
+    checkForUpdates: string
     documentation: string
     reportIssue: string
 }
@@ -60,6 +61,7 @@ const translations: Record<MenuLocale, MenuTranslations> = {
 
         // Help menu
         help: "Help",
+        checkForUpdates: "Check for Updates...",
         documentation: "Documentation",
         reportIssue: "Report Issue",
     },
@@ -88,6 +90,7 @@ const translations: Record<MenuLocale, MenuTranslations> = {
 
         // Help menu
         help: "帮助",
+        checkForUpdates: "检查更新...",
         documentation: "文档",
         reportIssue: "报告问题",
     },
@@ -116,6 +119,7 @@ const translations: Record<MenuLocale, MenuTranslations> = {
 
         // Help menu
         help: "ヘルプ",
+        checkForUpdates: "アップデートを確認...",
         documentation: "ドキュメント",
         reportIssue: "問題を報告",
     },

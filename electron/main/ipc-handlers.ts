@@ -1,5 +1,6 @@
 import { app, BrowserWindow, dialog, ipcMain } from "electron"
 import { rebuildAppMenu } from "./app-menu"
+import { checkForUpdates, downloadUpdate, quitAndInstall } from "./auto-updater"
 import {
     applyPresetToEnv,
     type ConfigPreset,
@@ -281,5 +282,19 @@ export function registerIpcHandlers(): void {
                         : "Failed to set locale",
             }
         }
+    })
+
+    // ==================== Auto Updates ====================
+
+    ipcMain.handle("check-for-updates", async () => {
+        await checkForUpdates()
+    })
+
+    ipcMain.handle("download-update", async () => {
+        await downloadUpdate()
+    })
+
+    ipcMain.handle("quit-and-install", () => {
+        quitAndInstall()
     })
 }

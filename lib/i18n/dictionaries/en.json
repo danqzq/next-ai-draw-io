@@ -313,5 +313,16 @@
         "allModelsShown": "All models are shown (including unvalidated)",
         "unvalidatedModelWarning": "This model has not been validated",
         "serverDefaultModel": "Server default model"
+    },
+    "update": {
+        "checking": "Checking for updates...",
+        "available": "Update available! Version {version} is ready to download.",
+        "downloading": "Downloading update... {percent}%",
+        "downloaded": "Update downloaded! Restart to apply version {version}.",
+        "upToDate": "You're up to date! Current version: {version}",
+        "error": "Update check failed: {error}",
+        "download": "Download",
+        "restartNow": "Restart Now",
+        "later": "Later"
     }
 }
